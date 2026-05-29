@@ -1,0 +1,56 @@
+.board {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+    min-height: 24rem;
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+    background: var(--slds-g-color-neutral-base-95, #f3f3f3);
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+.column-header {
+    padding: 0.75rem 1rem;
+    color: #ffffff;
+    border-radius: 0.5rem 0.5rem 0 0;
+}
+
+.header-blue {
+    background-color: #0176d3;
+}
+
+.header-green {
+    background-color: #2e844a;
+}
+
+.header-orange {
+    background-color: #dd7a01;
+}
+
+.header-purple {
+    background-color: #7525a5;
+}
+
+.count-badge {
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    font-weight: 700;
+    min-width: 1.75rem;
+    padding: 0.125rem 0.5rem;
+    text-align: center;
+}
+
+.column-body {
+    flex: 1;
+    overflow-y: auto;
+    max-height: 32rem;
+}
+
+.lead-card {
+    background: #ffffff;
+    border-left: 4px solid #0176d3;
+}

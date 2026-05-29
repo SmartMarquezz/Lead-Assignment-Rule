@@ -1,0 +1,58 @@
+<template>
+    <lightning-card title="Lead Routing Board" icon-name="standard:lead">
+        <template lwc:if={isLoading}>
+            <div class="slds-p-around_large slds-align_absolute-center">
+                <lightning-spinner alternative-text="Loading leads" size="medium"></lightning-spinner>
+            </div>
+        </template>
+        <template lwc:elseif={errorMessage}>
+            <div class="slds-p-around_medium slds-text-color_error">{errorMessage}</div>
+        </template>
+        <template lwc:else>
+            <div class="board slds-p-around_small">
+                <template for:each={columns} for:item="column">
+                    <section key={column.key} class="column slds-box slds-box_x-small">
+                        <header class={column.headerClass}>
+                            <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                                <h2 class="slds-text-heading_small slds-truncate">{column.label}</h2>
+                                <span class="count-badge">{column.count}</span>
+                            </div>
+                        </header>
+                        <div class="column-body slds-p-around_x-small">
+                            <template lwc:if={column.hasLeads}>
+                                <template for:each={column.leads} for:item="lead">
+                                    <article key={lead.id} class="lead-card slds-box slds-m-bottom_x-small">
+                                        <p class="slds-text-heading_small slds-truncate">{lead.name}</p>
+                                        <p class="slds-text-body_small slds-m-top_xx-small">
+                                            <strong>Company:</strong> {lead.company}
+                                        </p>
+                                        <p class="slds-text-body_small">
+                                            <strong>Country:</strong> {lead.country}
+                                        </p>
+                                        <p class="slds-text-body_small">
+                                            <strong>Status:</strong> {lead.status}
+                                        </p>
+                                        <p class="slds-text-body_small slds-text-color_weak">
+                                            <strong>Created:</strong>
+                                            <lightning-formatted-date-time
+                                                value={lead.createdDate}
+                                                year="numeric"
+                                                month="short"
+                                                day="2-digit"
+                                            ></lightning-formatted-date-time>
+                                        </p>
+                                    </article>
+                                </template>
+                            </template>
+                            <template lwc:else>
+                                <p class="slds-text-body_small slds-text-color_weak slds-p-around_small">
+                                    No leads in this queue.
+                                </p>
+                            </template>
+                        </div>
+                    </section>
+                </template>
+            </div>
+        </template>
+    </lightning-card>
+</template>
